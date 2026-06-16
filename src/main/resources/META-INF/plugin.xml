@@ -1,0 +1,49 @@
+<!-- Plugin Configuration File: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN, cannot be changed between the plugin versions. -->
+    <id>cn.zjx.ananas-manager</id>
+
+    <!-- Public plugin name should be written in Title Case.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
+    <name>Ananas Manager</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor url="https://github.com/zhongjiaxing">zhongjiaxing</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
+    <description><![CDATA[
+        A Node.js version management tool based on NVM for IntelliJ IDEA.<br>
+        <ul>
+            <li>Visual management of Node.js versions</li>
+            <li>Automatic NVM path detection</li>
+            <li>Quick version switching</li>
+        </ul>
+    ]]></description>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+
+    <resource-bundle>messages.MyMessageBundle</resource-bundle>
+
+    <!-- Extensions defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="NVM" anchor="bottom"
+                    factoryClass="cn.zjx.ananasmanager.NvmToolWindowFactory"
+                    icon="AllIcons.Toolwindows.ToolWindowPalette"/>
+
+        <applicationService serviceImplementation="cn.zjx.ananasmanager.NvmSettings"/>
+        <projectService serviceImplementation="cn.zjx.ananasmanager.NvmService"/>
+
+        <applicationConfigurable parentId="tools"
+                                 instance="cn.zjx.ananasmanager.NvmConfigurable"
+                                 id="cn.zjx.ananasmanager.NvmConfigurable"
+                                 displayName="Ananas Manager"/>
+
+        <notificationGroup id="NVM Notifications"
+                           displayType="BALLOON"
+                           isLogByDefault="true"/>
+    </extensions>
+</idea-plugin>
